@@ -18,7 +18,6 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 26h24z' fill='%231f6b4a'/%3E%3Crect x='13' y='26' width='6' height='5' fill='%236b4226'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
 <style>
 :root{color-scheme:light dark;--bg:#0d1f18;--bg2:#244a3a;--ink:#f6f1e4;--soft:#c9d6cc;--hi:#f2b84b;--line:rgba(255,255,255,.28);--chip:rgba(255,255,255,.09);--acc:#f2b84b;--red:#d94a3a;--card:light-dark(#fbf8f1,#1a2e25);--cink:light-dark(#1b2a22,#f1ede2);--cmut:light-dark(#5b6b61,#a9b8ae);--cline:light-dark(#e3ddd0,#2e4a3d);--field:light-dark(#fff,#0f1f18)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -110,6 +109,7 @@ main .err{color:#ffb4a8}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:420px){#cd div{min-width:56px}#cd b{font-size:26px}.btn{padding:0 18px}}
 </style>
+<script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" crossorigin="anonymous"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
@@ -139,6 +139,7 @@ main .err{color:#ffb4a8}
   <p id="count"></p>
   <p id="news" hidden></p>
   <div id="stage"></div>
+  <p class="drag" id="no3d" hidden></p>
   <p class="drag" id="drag" hidden>Arrastra para girar el árbol · toca un regalo para verlo</p>
   <div class="row" id="acts"><button class="btn" id="leaveB" type="button">Dejar un regalo</button></div>
   <div class="row" id="ownerActs" hidden style="margin-top:10px">

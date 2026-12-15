@@ -49,7 +49,9 @@ function treeSVG(list,st){
 
 // ---------- 3D (se carga aparte para que la página aparezca enseguida) ----------
 let S3D=null;
-const load3D=import("./scene3d.js").then(m=>m.ok?m:null).catch(()=>null);
+let why3D="";
+const load3D=import("./scene3d.js").then(m=>{if(!m.ok)why3D="este dispositivo no tiene WebGL activado";return m.ok?m:null}).catch(e=>{why3D=String(e?.message||e).slice(0,140);return null});
+load3D.then(m=>{const n=$("#no3d");if(!m&&n){n.hidden=false;n.textContent=`El árbol se muestra en 2D porque no se pudo cargar el 3D (${why3D}). Prueba a recargar la página.`}});
 function previewInto(el,g){if(S3D)S3D.preview(el,g);else el.innerHTML=`<svg viewBox="0 0 200 130" aria-hidden="true">${box(g,100,118,70)}</svg>`}
 
 // ---------- estado ----------
