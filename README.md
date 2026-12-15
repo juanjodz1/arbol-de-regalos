@@ -1,14 +1,24 @@
 # Árbol de regalos
 
-Un árbol de Navidad donde tus amigos y familia te dejan regalos con un mensaje dentro, **sin límite de palabras** y **sin necesidad de cuenta**. Los mensajes se abren el 25 de diciembre con tu código de acceso.
+Un árbol de Navidad en 3D donde tus amigos y familia te dejan regalos con un mensaje dentro, **sin límite de palabras**, con **foto** o **mensaje de voz**, y **sin necesidad de cuenta**. Se abren el 25 de diciembre con tu código de acceso.
 
-- `index.html`: la web (estática, se sirve con GitHub Pages).
-- `supabase.sql`: el esquema de la base de datos. Pégalo una vez en Supabase → SQL Editor → Run.
+Web: https://juanjodz1.github.io/arbol-de-regalos/
 
-## Cómo funciona
+## Archivos
 
-1. Abre la web y crea tu árbol. Te da un **código de acceso**: guárdalo, no se puede recuperar.
-2. Comparte el link del árbol (`?a=…`). Cualquiera puede dejarte un regalo: elige la caja y escribe su mensaje.
-3. El 25 de diciembre entras con tu código y abres los regalos. Antes de esa fecha, el servidor no entrega los mensajes a nadie.
+- `index.html`: estructura y estilos.
+- `app.js`: lógica (crear árbol, dejar regalos, abrirlos, personalizar, ajustes).
+- `scene3d.js`: escena 3D con three.js (árbol personalizable, regalos, animación de apertura).
+- `common.js`: datos compartidos (cajas, colores, estilos del árbol).
+- `music.js`: «Noche de paz» (dominio público) como caja de música, sintetizada en el navegador.
+- `og.jpg`: imagen que aparece al compartir el link.
+- `supabase.sql`: base de datos. Pégalo en Supabase → SQL Editor → Run cada vez que cambie (se puede repetir sin perder datos).
 
-Las tablas tienen RLS activado y no se pueden leer directamente: todo pasa por funciones (`create_tree`, `get_tree`, `leave_gift`, `delete_gift`, `check_owner`, `rename_tree`, `open_gifts`). La clave publicable de Supabase en `index.html` es pública por diseño.
+## Seguridad
+
+- Las tablas tienen RLS y no se leen directamente: todo pasa por funciones.
+- Los mensajes, fotos y audios solo se entregan con el código del dueño y a partir del 25 (lo comprueba el servidor).
+- «No soy un robot»: prueba de trabajo SHA-256 verificada en el servidor, un reto por regalo.
+- Límite de 5 regalos por hora por persona (IP real vía `cf-connecting-ip`), 20 por minuto por árbol y 1.000 por árbol.
+- Filtro básico de insultos fuertes y amenazas; el dueño puede quitar cualquier regalo.
+- Avisos opcionales al teléfono con [ntfy](https://ntfy.sh) (sin el contenido del mensaje).

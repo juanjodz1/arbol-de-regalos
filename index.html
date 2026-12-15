@@ -4,98 +4,152 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Árbol de regalos</title>
-<meta name="description" content="Déjale un regalo con un mensaje, sin límite de palabras. Se abre el 25 de diciembre.">
-<meta property="og:title" content="Árbol de regalos">
-<meta property="og:description" content="Déjale un regalo con un mensaje, sin límite de palabras. Se abre el 25 de diciembre.">
+<meta name="description" content="Déjame un regalo con un mensaje en mi árbol, sin límite de palabras. Se abre el 25 de diciembre.">
+<meta name="theme-color" content="#0d1f18">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Déjame un regalo en mi árbol">
+<meta property="og:description" content="Un mensaje sin límite de palabras, con foto o voz si quieres. Lo abro el 25 de diciembre.">
+<meta property="og:image" content="https://juanjodz1.github.io/arbol-de-regalos/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://juanjodz1.github.io/arbol-de-regalos/og.jpg">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 26h24z' fill='%231f6b4a'/%3E%3Crect x='13' y='26' width='6' height='5' fill='%236b4226'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#1d3b2f,#0d1f18);--bg2:light-dark(#244a3a,#132b21);--ink:#f6f1e4;--soft:#c9d6cc;--acc:#f2b84b;--red:#d94a3a;--card:light-dark(#fbf8f1,#1a2e25);--cink:light-dark(#1b2a22,#f1ede2);--cmut:light-dark(#5b6b61,#a9b8ae);--line:light-dark(#e3ddd0,#2e4a3d)}
+:root{color-scheme:light dark;--bg:#0d1f18;--bg2:#244a3a;--ink:#f6f1e4;--soft:#c9d6cc;--hi:#f2b84b;--line:rgba(255,255,255,.28);--chip:rgba(255,255,255,.09);--acc:#f2b84b;--red:#d94a3a;--card:light-dark(#fbf8f1,#1a2e25);--cink:light-dark(#1b2a22,#f1ede2);--cmut:light-dark(#5b6b61,#a9b8ae);--cline:light-dark(#e3ddd0,#2e4a3d);--field:light-dark(#fff,#0f1f18)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg));color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg)) fixed;background-color:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;min-height:100vh;transition:background .6s,color .6s}
 button,input,textarea{font:inherit}
-a{color:var(--acc)}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;max-width:1240px;margin:0 auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;max-width:1240px;margin:0 auto}
 .mark{font-family:"DM Serif Display",Georgia,serif;font-size:22px;color:var(--ink);text-decoration:none}
-.ib{background:none;border:1px solid rgba(255,255,255,.25);color:var(--ink);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
-.ib:focus-visible,.btn:focus-visible,.opt:focus-visible,input:focus-visible,textarea:focus-visible,.lnk:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-main{max-width:1240px;margin:0 auto;padding:0 16px 40px;display:grid;justify-items:center;text-align:center}
+.hd{display:flex;gap:8px}
+.ib{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ib[aria-pressed=true]{background:var(--chip);border-color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:0 16px 48px;display:grid;justify-items:center;text-align:center}
 h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(32px,6vw,52px);line-height:1.05;margin:4px 0 6px}
 .sub{color:var(--soft);margin:0 0 6px;max-width:60ch}
-#count{color:var(--acc);font-weight:600;margin:0}
-#stage{width:min(100%,620px);aspect-ratio:1/1.02;margin:8px 0}
-#stage svg{width:100%;height:100%;display:block;overflow:visible}
-.gift{cursor:pointer;transition:transform .2s}
-.gift:hover,.gift:focus{transform:translateY(-4px)}
-.gift:focus{outline:none}.gift:focus-visible .front{stroke:var(--acc);stroke-width:3}
-.tw{animation:tw 2.4s infinite ease-in-out}
-@keyframes tw{50%{opacity:.35}}
-@media(prefers-reduced-motion:reduce){.tw{animation:none}.gift{transition:none}}
-.btn{border:0;border-radius:999px;min-height:48px;padding:0 26px;font-weight:700;cursor:pointer;background:var(--acc);color:#2a1d05;font-size:17px}
-.btn.sec{background:transparent;color:inherit;border:1px solid var(--line)}
-main .btn.sec{border-color:rgba(255,255,255,.3)}
+#count{color:var(--hi);font-weight:700;margin:0}
+#news{color:var(--hi);font-size:14px;margin:4px 0 0}
+/* cuenta atrás */
+#cd{display:flex;gap:8px;justify-content:center;margin:10px 0 2px}
+#cd div{background:var(--chip);border-radius:14px;padding:8px 6px 6px;min-width:64px}
+#cd b{display:block;font:400 30px/1 "DM Serif Display",Georgia,serif;font-variant-numeric:tabular-nums}
+#cd span{font-size:12px;color:var(--soft)}
+#cdDone{font:400 clamp(24px,4vw,32px)/1.1 "DM Serif Display",Georgia,serif;color:var(--hi);margin:10px 0 0}
+#stage,#homeArt{-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+#stage{width:min(100%,640px);aspect-ratio:1/1.02;margin:4px 0}
+#homeArt{width:min(100%,460px);aspect-ratio:1/1}
+#stage>*,#homeArt>*{width:100%;height:100%;display:block}
+#stage canvas{cursor:grab;touch-action:none}
+.gift{cursor:pointer;transition:transform .2s}.gift:hover{transform:translateY(-4px)}
+.tw{animation:tw 2.4s infinite ease-in-out}@keyframes tw{50%{opacity:.35}}
+.drag{color:var(--soft);font-size:13px;margin:0}
+.btn{border:0;border-radius:999px;min-height:48px;padding:0 24px;font-weight:700;cursor:pointer;background:var(--acc);color:#2a1d05;font-size:17px}
+.btn.sec{background:transparent;color:inherit;border:1px solid var(--cline)}
+main .btn.sec{border-color:var(--line)}
 .btn.danger{background:var(--red);color:#fff}
 .btn[disabled]{opacity:.55;cursor:default}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-#note{color:var(--soft);font-size:14px;margin-top:10px;max-width:56ch}
-#names{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:720px;margin-top:18px}
-#names button{background:rgba(255,255,255,.08);color:var(--ink);border:0;border-radius:999px;padding:0 14px;min-height:36px;font-size:14px;cursor:pointer}#names button:hover{background:rgba(255,255,255,.16)}#names button:focus-visible{outline:3px solid var(--acc)}
-#stage canvas,#homeArt canvas,.prev canvas{width:100%;height:100%;display:block}#stage canvas{cursor:grab;touch-action:none}
-#homeArt{width:min(100%,460px);aspect-ratio:1/1}
-#stage,#homeArt{-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
-.drag{color:var(--soft);font-size:13px;margin:0}
-.lnk{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px;font-size:14px}
+#acts{margin-top:6px}
+#note{color:var(--soft);font-size:14px;margin:10px 0 0;max-width:56ch}
+#names{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:760px;margin-top:18px}
+#names button{background:var(--chip);color:var(--ink);border:0;border-radius:999px;padding:0 14px;min-height:36px;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+#names button.new::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hi)}
+.lnk{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px;font-size:14px;display:inline-flex;align-items:center}
+/* diálogos */
 dialog{border:0;border-radius:22px;padding:0;background:var(--card);color:var(--cink);width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px)}
 dialog::backdrop{background:rgba(5,15,10,.6)}
+dialog.sheet{margin:auto auto 0;border-radius:22px 22px 0 0;max-height:46dvh;width:min(640px,100%)}
+dialog.sheet::backdrop{background:transparent}
 .dl{padding:22px 22px 20px;display:grid;gap:14px;text-align:start}
 .dl h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:30px;line-height:1.1;margin:0}
 .dl p{margin:0}.mut{color:var(--cmut);font-size:14px}
-.lab{font-weight:700;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.lab{font-weight:700;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-.opt{border:1px solid var(--line);background:transparent;color:inherit;border-radius:12px;min-height:44px;padding:0 12px;cursor:pointer;font-size:14px}
+.opt{border:1px solid var(--cline);background:transparent;color:inherit;border-radius:12px;min-height:44px;padding:0 12px;cursor:pointer;font-size:14px}
 .opt[aria-pressed=true]{border-color:var(--cink);box-shadow:inset 0 0 0 1px var(--cink);font-weight:700}
 .sw{width:44px;height:44px;padding:0;border-radius:50%;border:3px solid transparent}
 .sw[aria-pressed=true]{border-color:var(--cink);box-shadow:inset 0 0 0 3px var(--card)}
-.prev{display:grid;place-items:center;height:150px;background:light-dark(#eef0e9,#12241c);border-radius:16px}
-.prev svg{height:130px;width:200px}
-input,textarea{width:100%;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:12px;background:light-dark(#fff,#0f1f18);color:inherit}
-main input{max-width:360px;text-align:center;color:#1b2a22;background:#fff}
-textarea{min-height:200px;resize:vertical;line-height:1.5}
+.prev{display:grid;place-items:center;height:160px;background:light-dark(#eef0e9,#12241c);border-radius:16px;overflow:hidden}
+.prev>*{width:100%;height:100%;display:block}
+input,textarea{width:100%;font-size:16px;border:1px solid var(--cline);border-radius:12px;padding:12px;background:var(--field);color:inherit}
+main input{max-width:360px;text-align:center;color:#1b2a22;background:#fff;border:0}
+textarea{min-height:220px;resize:vertical;line-height:1.5}
 .err{color:var(--red);font-weight:600;font-size:14px}
 main .err{color:#ffb4a8}
-.letter{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;max-height:55dvh;overflow:auto;background:light-dark(#fffdf6,#14261e);border-radius:14px;padding:16px;border:1px solid var(--line)}
+.ok{color:#2e8b57;font-weight:700}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tools button{min-width:40px;min-height:40px;border:1px solid var(--cline);background:transparent;color:inherit;border-radius:10px;cursor:pointer;font-size:16px}
+.media{display:grid;gap:10px;border:1px dashed var(--cline);border-radius:14px;padding:12px}
+.media img{max-width:100%;max-height:200px;border-radius:10px;display:block}
+.mrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.robot{display:flex;align-items:center;gap:12px;border:1px solid var(--cline);border-radius:14px;padding:10px 12px;cursor:pointer;background:transparent;color:inherit;width:100%;text-align:start;min-height:56px}
+.robot i{width:28px;height:28px;border-radius:6px;border:2px solid var(--cmut);display:grid;place-items:center;flex:none;font-style:normal;font-weight:700}
+.robot.done i{background:#2e8b57;border-color:#2e8b57;color:#fff}
+.robot.busy i{border-color:transparent;border-top-color:var(--cink);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.letter{overflow-wrap:anywhere;font-size:17px;line-height:1.6;max-height:50dvh;overflow:auto;background:light-dark(#fffdf6,#14261e);border-radius:14px;padding:16px;border:1px solid var(--cline)}
+.letter p{margin:0 0 .8em}.letter p:last-child{margin:0}
+.letter.big{font-size:64px;text-align:center;line-height:1.2}
+.letter img{max-width:100%;border-radius:10px;display:block;margin:0 0 12px}
+.letter audio{width:100%;margin:0 0 12px}
+.reveal{animation:reveal .7s ease-out}@keyframes reveal{from{opacity:0;transform:translateY(16px) scale(.98)}}
 .code{font:700 24px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.06em;background:light-dark(#fff3d1,#2a2410);border-radius:12px;padding:12px;text-align:center;overflow-wrap:anywhere}
-.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.code.sm{font-size:15px;letter-spacing:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.sec2{border-top:1px solid var(--cline);padding-top:14px;display:grid;gap:10px}
 #home{display:grid;gap:14px;justify-items:center;max-width:560px}
-#home svg{width:100%}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:1000}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:420px){#cd div{min-width:56px}#cd b{font-size:26px}.btn{padding:0 18px}}
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
-<header><a class="mark" href="./">Árbol de regalos</a><button class="ib" id="helpB" type="button">Ayuda</button></header>
+<header>
+  <a class="mark" href="./">Árbol de regalos</a>
+  <div class="hd"><button class="ib" id="musicB" type="button" aria-pressed="false">♪ Música</button><button class="ib" id="helpB" type="button">Ayuda</button></div>
+</header>
 
 <main id="homeV" hidden>
   <div id="home">
     <div id="homeArt"></div>
     <h1>Crea tu árbol</h1>
-    <p class="sub">Tus amigos y tu familia te dejan regalos con un mensaje dentro, tan largo como quieran. Los abres el 25 de diciembre. No hace falta cuenta.</p>
+    <p class="sub">Tus amigos y tu familia te dejan regalos con un mensaje dentro, tan largo como quieran, con foto o con su voz. Los abres el 25 de diciembre. No hace falta cuenta.</p>
     <label class="sub" for="cName">¿Qué nombre sale en tu árbol?</label>
     <input id="cName" maxlength="40" placeholder="Por ejemplo: Isa" autocomplete="given-name">
     <p class="err" id="cErr" hidden></p>
     <button class="btn" id="createB" type="button">Crear mi árbol</button>
+    <p class="sub" id="myTrees" hidden></p>
   </div>
 </main>
 
 <main id="treeV" hidden>
   <h1 id="title">Cargando…</h1>
   <p class="sub" id="sub">Déjale un regalo con un mensaje. Escribe todo lo que quieras: aquí no hay límite de palabras. Se abre el 25 de diciembre.</p>
+  <div id="cd" aria-live="off"></div>
+  <p id="cdDone" hidden>¡Feliz Navidad! Ya se pueden abrir los regalos</p>
   <p id="count"></p>
+  <p id="news" hidden></p>
   <div id="stage"></div>
+  <p class="drag" id="drag" hidden>Arrastra para girar el árbol · toca un regalo para verlo</p>
   <div class="row" id="acts"><button class="btn" id="leaveB" type="button">Dejar un regalo</button></div>
+  <div class="row" id="ownerActs" hidden style="margin-top:10px">
+    <button class="btn" id="openAllB" type="button" hidden>Abrir mis regalos</button>
+    <button class="btn sec" id="styleB" type="button">Personalizar el árbol</button>
+    <button class="btn sec" id="shareB" type="button">Compartir</button>
+    <button class="btn sec" id="setB" type="button">Ajustes</button>
+  </div>
   <p id="note"></p>
   <div id="names"></div>
-  <div class="row" style="margin-top:18px"><button class="lnk" id="codeB" type="button">¿Es tu árbol? Entra con tu código</button><a class="lnk" href="./" style="display:inline-flex;align-items:center">Crea tu propio árbol</a></div>
+  <div class="row" style="margin-top:18px"><button class="lnk" id="codeB" type="button">¿Es tu árbol? Entra con tu código</button><a class="lnk" href="./">Crea tu propio árbol</a></div>
 </main>
 
 <dialog id="dGift"><form class="dl" id="fGift" method="dialog">
@@ -111,12 +165,29 @@ main .err{color:#ffb4a8}
     </div>
     <div class="actions" style="margin-top:16px"><button class="btn sec" type="button" data-close>Cancelar</button><button class="btn" type="button" id="nextB">Siguiente: tu mensaje</button></div>
   </div>
-  <div id="step2" style="display:none;gap:12px">
+  <div id="step2" hidden style="display:grid;gap:12px">
     <h2>Tu mensaje</h2>
     <label class="lab" for="iName">Tu nombre</label>
     <input id="iName" autocomplete="name" maxlength="60" placeholder="Así sabrá de quién es">
     <label class="lab" for="iMsg"><span>Tu mensaje</span><span class="mut" id="wc">0 palabras · sin límite</span></label>
+    <div class="tools" id="tools" aria-label="Formato">
+      <button type="button" data-wrap="**" title="Negrita" aria-label="Negrita"><b>B</b></button>
+      <button type="button" data-wrap="*" title="Cursiva" aria-label="Cursiva"><i>I</i></button>
+    </div>
     <textarea id="iMsg"></textarea>
+    <p class="mut">Tip: **así** queda en negrita y *así* en cursiva. Deja una línea en blanco para separar párrafos.</p>
+    <div class="media">
+      <div class="lab">Añade una foto o tu voz <span class="mut">opcional</span></div>
+      <div class="mrow">
+        <label class="btn sec" style="display:inline-flex;align-items:center;min-height:44px;font-size:15px" for="iPhoto">Elegir foto</label>
+        <input type="file" id="iPhoto" accept="image/*" hidden>
+        <button class="btn sec" type="button" id="recB" style="min-height:44px;font-size:15px">Grabar mensaje de voz</button>
+      </div>
+      <div id="photoBox" hidden><img id="photoImg" alt="Tu foto"><button class="lnk" type="button" id="photoX">Quitar foto</button></div>
+      <div id="audioBox" hidden><audio id="audioEl" controls></audio><button class="lnk" type="button" id="audioX">Quitar audio</button></div>
+      <p class="mut" id="mediaMsg" hidden></p>
+    </div>
+    <button type="button" class="robot" id="robotB"><i aria-hidden="true"></i><span id="robotT">No soy un robot</span></button>
     <p class="mut" id="hint"></p>
     <p class="err" id="gErr" hidden></p>
     <div class="actions"><button class="btn sec" type="button" id="backB">Cambiar la caja</button><button class="btn" type="button" id="sendB">Dejar bajo el árbol</button></div>
@@ -124,396 +195,20 @@ main .err{color:#ffb4a8}
 </form></dialog>
 
 <dialog id="dView"><div class="dl" id="vBody"></div></dialog>
+<dialog id="dStyle" class="sheet"><div class="dl" id="sBody"></div></dialog>
 
 <dialog id="dHelp"><div class="dl">
   <h2>Cómo funciona</h2>
-  <p><b>Dejar un regalo:</b> abre el link del árbol, toca «Dejar un regalo», elige la caja, firma con tu nombre y escribe tu mensaje. Puede ser tan largo como quieras. No hace falta cuenta.</p>
+  <p><b>Dejar un regalo:</b> abre el link del árbol, toca «Dejar un regalo», elige la caja, firma y escribe tu mensaje. Puede ser tan largo como quieras, y puedes añadir una foto o un mensaje de voz. No hace falta cuenta.</p>
   <p><b>¿Cuándo se abren?</b> El 25 de diciembre. Antes se ve cuántos regalos hay y de quién son, pero nadie puede leerlos, ni siquiera la persona dueña del árbol.</p>
   <p><b>¿Quién los lee?</b> Solo quien tenga el código de acceso del árbol.</p>
   <p><b>¿Puedo borrar mi regalo?</b> Sí, durante 24 horas y antes del 25, desde el mismo teléfono con el que lo dejaste: toca tu regalo y «Borrar mi regalo».</p>
+  <p><b>Mensajes hirientes:</b> un filtro automático frena insultos fuertes y amenazas. La persona dueña del árbol también puede quitar cualquier regalo.</p>
   <p><b>¿Perdiste el código?</b> No se puede recuperar. Guárdalo bien.</p>
   <div class="actions"><button class="btn" type="button" data-close>Entendido</button></div>
 </div></dialog>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module">
-{
-const SB="https://oonijfoocfalxbuhnrux.supabase.co",KEY="sb_publishable_-yMe3EXACoe6FoVk09-UFw__16577vg";
-const ERR={arbol_no_existe:"Este árbol no existe.",caja_invalida:"Ese regalo no es válido. Elige forma, material y color.",firma:"Firma tu regalo con tu nombre.",mensaje:"Escribe un mensaje.",mensaje_enorme:"El mensaje es enorme (más de un millón de caracteres). Recórtalo un poco.",limite_hora:"Ya dejaste 5 regalos en este árbol en la última hora. Vuelve más tarde para dejar otro.",muchos:"Este árbol está recibiendo muchos regalos ahora mismo. Espera un minuto e inténtalo otra vez.",lleno:"Este árbol ya no tiene espacio para más regalos.",nombre:"Escribe un nombre de 1 a 40 letras.",limite_arboles:"Creaste muchos árboles seguidos. Espera un rato.",codigo:"Ese código no es correcto.",aun_no:"Todavía no es 25 de diciembre."};
-async function rpc(fn,args){
-  let r;try{r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(args)})}catch{throw new Error("No hay conexión. Inténtalo otra vez.")}
-  const j=await r.json().catch(()=>null);
-  if(!r.ok){const m=j?.message||"";throw new Error(ERR[m]||"Algo salió mal. Inténtalo otra vez.")}
-  return j;
-}
-const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-
-const SHAPES={cubo:"Cubo",alta:"Alta",plana:"Plana",sombrerera:"Sombrerera"};
-const MATS={terciopelo:"Mate",ceramica:"Brillante",laton:"Metalizado",holografico:"Holográfico",estampado:"Estampado",vidrio:"Vidrio"};
-const COLORS={pino:["Pino","#1f6b4a"],lacre:["Lacre","#b3261e"],marfil:["Marfil","#efe6cf"],tinta:["Azul tinta","#1f3a7a"],ciruela:["Ciruela","#6b2245"],mostaza:["Mostaza","#d6a21e"],salvia:["Salvia","#8fae8c"],carbon:["Carbón","#2b2b2e"],morado:["Morado","#6a3fb5"],rosado:["Rosa","#ef8fb1"],cian:["Cian","#2bb3c9"],lavanda:["Lavanda","#b6a4e6"]};
-const RIBS={laton:["Latón","#d8b04a"],plata:["Plata","#c9ccd1"],marfil:["Marfil","#f5eedb"],rosado:["Rosa","#f2a7c0"],lacre:["Lacre","#c0392b"],pino:["Pino","#1f6b4a"],carbon:["Carbón","#2b2b2e"]};
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const shade=(hex,k)=>{const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return"#"+[f(r),f(g),f(b)].map(v=>v.toString(16).padStart(2,"0")).join("")};
-let uid=0;
-function paint(mat,col,id){
-  const c=COLORS[col]?.[1]||"#b3261e";let d="",f=c,op=1;
-  if(mat==="ceramica"){d=`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${shade(c,.45)}"/><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="${shade(c,-.3)}"/></linearGradient>`;f=`url(#${id})`}
-  else if(mat==="laton"){d=`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${shade(c,-.35)}"/><stop offset=".3" stop-color="${shade(c,.6)}"/><stop offset=".5" stop-color="${c}"/><stop offset=".75" stop-color="${shade(c,.5)}"/><stop offset="1" stop-color="${shade(c,-.4)}"/></linearGradient>`;f=`url(#${id})`}
-  else if(mat==="holografico"){d=`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${shade(c,.3)}"/><stop offset=".3" stop-color="#9fe7f5"/><stop offset=".55" stop-color="#f6b6e8"/><stop offset=".8" stop-color="#fbe9a6"/><stop offset="1" stop-color="${c}"/></linearGradient>`;f=`url(#${id})`}
-  else if(mat==="estampado"){d=`<pattern id="${id}" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="${c}"/><circle cx="5" cy="5" r="1.8" fill="${shade(c,.65)}"/></pattern>`;f=`url(#${id})`}
-  else if(mat==="vidrio"){op=.6}
-  return{d,f,op};
-}
-function box(g,x,y,w){
-  const id="p"+(uid++),{d,f,op}=paint(g.mat,g.color,id),rb=RIBS[g.ribbon]?.[1]||"#d8b04a";
-  const h={cubo:w,alta:w*1.45,plana:w*.55,sombrerera:w*.85}[g.shape]||w;const W=g.shape==="plana"?w*1.35:w;
-  const L=x-W/2,T=y-h,dark=shade(COLORS[g.color]?.[1]||"#b3261e",-.35);
-  let s=`<defs>${d}</defs><ellipse cx="${x}" cy="${y+2}" rx="${W*.6}" ry="${w*.09}" fill="rgba(0,0,0,.28)"/>`;
-  if(g.shape==="sombrerera"){
-    const ry=W*.18;
-    s+=`<path class="front" d="M${L} ${T+ry} V${y-ry} A${W/2} ${ry} 0 0 0 ${L+W} ${y-ry} V${T+ry}" fill="${f}" opacity="${op}" stroke="${dark}" stroke-width="1"/>`+
-       `<rect x="${x-W*.06}" y="${T+ry}" width="${W*.12}" height="${h-ry}" fill="${rb}"/>`+
-       `<ellipse cx="${x}" cy="${T+ry}" rx="${W/2+2}" ry="${ry}" fill="${f}" stroke="${dark}" stroke-width="1"/><ellipse cx="${x}" cy="${T+ry}" rx="${W/2+2}" ry="${ry}" fill="rgba(255,255,255,.12)"/>`;
-  }else{
-    const lid=Math.max(6,h*.18);
-    s+=`<rect class="front" x="${L}" y="${T}" width="${W}" height="${h}" rx="3" fill="${f}" opacity="${op}" stroke="${dark}" stroke-width="1"/>`+
-       `<rect x="${L-3}" y="${T}" width="${W+6}" height="${lid}" rx="3" fill="${f}" stroke="${dark}" stroke-width="1"/><rect x="${L-3}" y="${T}" width="${W+6}" height="${lid}" rx="3" fill="rgba(255,255,255,.14)"/>`+
-       `<rect x="${x-W*.06}" y="${T}" width="${W*.12}" height="${h}" fill="${rb}"/>`;
-  }
-  const bw=w*.26;
-  s+=`<ellipse cx="${x-bw*.6}" cy="${T-bw*.25}" rx="${bw*.65}" ry="${bw*.38}" transform="rotate(-20 ${x-bw*.6} ${T-bw*.25})" fill="none" stroke="${rb}" stroke-width="${w*.07}"/>`+
-     `<ellipse cx="${x+bw*.6}" cy="${T-bw*.25}" rx="${bw*.65}" ry="${bw*.38}" transform="rotate(20 ${x+bw*.6} ${T-bw*.25})" fill="none" stroke="${rb}" stroke-width="${w*.07}"/>`+
-     `<circle cx="${x}" cy="${T-2}" r="${w*.07}" fill="${rb}"/>`;
-  return s;
-}
-function describe(g){return `${({cubo:"Caja",alta:"Caja alta",plana:"Caja plana",sombrerera:"Sombrerera"})[g.shape]||"Caja"} ${({ceramica:"brillante",vidrio:"de vidrio",laton:"metalizada",terciopelo:"mate",holografico:"holográfica",estampado:"estampada"})[g.mat]||""} color ${(COLORS[g.color]?.[0]||"").toLowerCase()}, lazo ${(RIBS[g.ribbon]?.[0]||"").toLowerCase()}`}
-
-const LIGHTS=[[300,170],[262,230],[338,238],[300,262],[240,300],[360,312],[290,330],[214,380],[386,384],[262,402],[338,410],[300,436],[196,456],[404,462],[250,476],[352,486]];
-const BALLS=[[282,206,"#d94a3a"],[322,286,"#f2b84b"],[258,350,"#c9ccd1"],[352,360,"#d94a3a"],[300,390,"#f2b84b"],[226,430,"#d94a3a"],[376,436,"#c9ccd1"],[300,470,"#d94a3a"]];
-const SLOTS=[[300,600,62],[205,598,56],[395,598,56],[130,612,48],[470,612,48],[252,640,50],[350,642,50],[170,654,42],[430,654,42],[70,640,40],[530,640,40],[300,676,44],[110,684,36],[490,684,36]];
-function treeSVG(list,label){
-  const tiers=[[300,120,90,215],[300,170,140,330],[300,240,190,450],[300,320,230,560]];
-  let s=`<svg viewBox="0 0 600 700" role="img" aria-label="${esc(label)}">`+
-    `<defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f7d54"/><stop offset=".55" stop-color="#1c5a3b"/><stop offset="1" stop-color="#123f29"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#ffe7a3" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient></defs>`+
-    `<ellipse cx="300" cy="640" rx="290" ry="58" fill="rgba(255,255,255,.07)"/><rect x="284" y="540" width="32" height="62" rx="4" fill="#6b4226"/>`;
-  for(const[cx,top,hw,bot]of tiers)s+=`<path d="M${cx} ${top} Q${cx-hw*.4} ${(top+bot)/2} ${cx-hw} ${bot} Q${cx} ${bot+24} ${cx+hw} ${bot} Q${cx+hw*.4} ${(top+bot)/2} ${cx} ${top}Z" fill="url(#tg)"/>`;
-  s+=`<path d="M190 300 Q300 340 410 296 M160 420 Q300 470 440 414 M130 520 Q300 576 470 516" fill="none" stroke="#f2b84b" stroke-width="2.5" opacity=".75"/>`;
-  BALLS.forEach(([x,y,c])=>s+=`<circle cx="${x}" cy="${y}" r="9" fill="${c}"/><circle cx="${x-3}" cy="${y-3}" r="3" fill="rgba(255,255,255,.6)"/>`);
-  LIGHTS.forEach(([x,y],i)=>s+=`<g class="tw" style="animation-delay:${(i*.37)%2.4}s"><circle cx="${x}" cy="${y}" r="14" fill="url(#glow)"/><circle cx="${x}" cy="${y}" r="3.2" fill="#fff6d0"/></g>`);
-  s+=`<circle cx="300" cy="110" r="44" fill="url(#glow)"/><path d="M300 78 L309 102 L334 103 L314 118 L321 142 L300 128 L279 142 L286 118 L266 103 L291 102Z" fill="#f2b84b" stroke="#fff1c4" stroke-width="1.5"/>`;
-  const shown=list.slice(0,SLOTS.length).map((g,i)=>[g,SLOTS[i]]).sort((a,b)=>a[1][1]-b[1][1]);
-  for(const[g,[x,y,w]]of shown)s+=`<g class="gift" tabindex="0" role="button" data-id="${esc(g.id)}" aria-label="${esc("Regalo de "+g.name+": "+describe(g))}">${box(g,x,y,w)}</g>`;
-  return s+"</svg>";
-}
-
-// ---------- 3D (three.js) ----------
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let THREE=null,OrbitControls=null,RoomEnvironment=null;
-try{
-  THREE=await import("three");
-  ({OrbitControls}=await import("three/addons/controls/OrbitControls.js"));
-  ({RoomEnvironment}=await import("three/addons/environments/RoomEnvironment.js"));
-  const t=document.createElement("canvas");if(!(t.getContext("webgl2")||t.getContext("webgl")))throw 0;
-}catch{THREE=null}
-const use3D=!!THREE;
-function rng(seed){let s=0;for(const c of String(seed))s=(s*31+c.charCodeAt(0))>>>0;s=s||1;return()=>((s=(s*1664525+1013904223)>>>0)/4294967296)}
-const MATCACHE=new Map();
-function dotsTex(hex){
-  const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d");
-  x.fillStyle=hex;x.fillRect(0,0,128,128);x.fillStyle=shade(hex,.7);
-  for(let i=0;i<4;i++)for(let j=0;j<4;j++){x.beginPath();x.arc(16+i*32+(j%2)*16,16+j*32,6,0,7);x.fill()}
-  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,2);return t;
-}
-function giftMat(mat,col){
-  const k=mat+col;if(MATCACHE.has(k))return MATCACHE.get(k);
-  const hex=COLORS[col]?.[1]||"#b3261e",color=new THREE.Color(hex);let m;
-  if(mat==="terciopelo")m=new THREE.MeshPhysicalMaterial({color,roughness:.95,sheen:1,sheenRoughness:.5,sheenColor:new THREE.Color(shade(hex,.4))});
-  else if(mat==="ceramica")m=new THREE.MeshPhysicalMaterial({color,roughness:.25,clearcoat:1,clearcoatRoughness:.05});
-  else if(mat==="laton")m=new THREE.MeshStandardMaterial({color:new THREE.Color(shade(hex,.15)),metalness:1,roughness:.22});
-  else if(mat==="holografico")m=new THREE.MeshPhysicalMaterial({color:new THREE.Color(shade(hex,.35)),metalness:.55,roughness:.12,iridescence:1,iridescenceIOR:1.7,iridescenceThicknessRange:[150,900]});
-  else if(mat==="estampado")m=new THREE.MeshStandardMaterial({map:dotsTex(hex),roughness:.75});
-  else m=new THREE.MeshPhysicalMaterial({color,roughness:.04,transmission:.92,thickness:.6,ior:1.5,transparent:true});
-  MATCACHE.set(k,m);return m;
-}
-function ribMat(r){const k="rib"+r;if(!MATCACHE.has(k))MATCACHE.set(k,new THREE.MeshStandardMaterial({color:new THREE.Color(RIBS[r]?.[1]||"#d8b04a"),metalness:.35,roughness:.3}));return MATCACHE.get(k)}
-function makeGift(g,w){
-  const grp=new THREE.Group(),m=giftMat(g.mat,g.color),rm=ribMat(g.ribbon);
-  const [sx,sy,sz]=({cubo:[1,1,1],alta:[.8,1.45,.8],plana:[1.35,.5,1],sombrerera:[1,.85,1]}[g.shape]||[1,1,1]).map(v=>v*w);
-  const round=g.shape==="sombrerera",bodyH=sy*.8,lidH=sy*.22,add=(geo,mat,y)=>{const o=new THREE.Mesh(geo,mat);o.position.y=y;o.castShadow=o.receiveShadow=true;grp.add(o);return o};
-  add(round?new THREE.CylinderGeometry(sx/2,sx/2,bodyH,40):new THREE.BoxGeometry(sx,bodyH,sz),m,bodyH/2);
-  add(round?new THREE.CylinderGeometry(sx/2*1.06,sx/2*1.06,lidH,40):new THREE.BoxGeometry(sx*1.06,lidH,sz*1.06),m,sy-lidH/2);
-  const rw=w*.13;
-  if(round){
-    add(new THREE.BoxGeometry(sx*1.08,sy*1.004,rw),rm,sy/2);add(new THREE.BoxGeometry(rw,sy*1.004,sz*1.08),rm,sy/2);
-  }else{
-    add(new THREE.BoxGeometry(sx*1.075,sy*1.006,rw),rm,sy/2);add(new THREE.BoxGeometry(rw,sy*1.006,sz*1.075),rm,sy/2);
-  }
-  const loop=new THREE.TorusGeometry(w*.17,w*.05,10,28);
-  for(const s of[-1,1]){const o=add(loop,rm,sy+w*.13);o.position.x=s*w*.16;o.rotation.set(0,s*.35,s*-.55);o.scale.set(1.25,1,1)}
-  add(new THREE.SphereGeometry(w*.075,16,12),rm,sy+w*.03);
-  grp.userData.id=g.id;return grp;
-}
-function lightEnv(renderer,scene){const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.55}
-function makeRenderer(){
-  const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
-  r.setPixelRatio(Math.min(devicePixelRatio,2));r.toneMapping=THREE.ACESFilmicToneMapping;r.outputColorSpace=THREE.SRGBColorSpace;return r;
-}
-function createScene(container,onPick){
-  const renderer=makeRenderer();renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-  container.replaceChildren(renderer.domElement);
-  const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0f241b,16,34);lightEnv(renderer,scene);
-  const cam=new THREE.PerspectiveCamera(38,1,.1,100);cam.position.set(0,3.9,10.8);
-  const ctr=new OrbitControls(cam,renderer.domElement);
-  Object.assign(ctr,{enableDamping:true,enablePan:false,minDistance:6,maxDistance:17,minPolarAngle:.55,maxPolarAngle:1.48,autoRotate:!reduce,autoRotateSpeed:.55});
-  ctr.target.set(0,2.2,0);
-  scene.add(new THREE.HemisphereLight(0xfff4e0,0x1d3b2f,.7));
-  const sun=new THREE.DirectionalLight(0xfff0d8,1.7);sun.position.set(5,10,7);sun.castShadow=true;
-  sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-7,near:1,far:30});sun.shadow.bias=-.0005;scene.add(sun);
-  const gc=document.createElement("canvas");gc.width=gc.height=256;{const x=gc.getContext("2d"),gr=x.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,"rgba(240,245,241,1)");gr.addColorStop(.55,"rgba(232,239,234,.95)");gr.addColorStop(1,"rgba(232,239,234,0)");x.fillStyle=gr;x.fillRect(0,0,256,256)}
-  const gtex=new THREE.CanvasTexture(gc);gtex.colorSpace=THREE.SRGBColorSpace;
-  const ground=new THREE.Mesh(new THREE.CircleGeometry(9,72),new THREE.MeshStandardMaterial({map:gtex,transparent:true,roughness:.95,depthWrite:false}));
-  ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-  // tree
-  const R=rng("arbol"),tree=new THREE.Group();scene.add(tree);
-  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.28,.38,1.1,14),new THREE.MeshStandardMaterial({color:0x6b4226,roughness:.9}));
-  trunk.position.y=.55;trunk.castShadow=true;tree.add(trunk);
-  const greens=[0x1c5e3d,0x21693f,0x1a5a39,0x247044,0x1e6440,0x2a7a4b];
-  for(let i=0;i<6;i++){
-    const r=2.55-i*.39,h=1.55,geo=new THREE.ConeGeometry(r,h,28,3,true),p=geo.attributes.position;
-    for(let v=0;v<p.count;v++){const y=p.getY(v);if(y<h/2-.01){const k=1+(R()-.5)*.16;p.setX(v,p.getX(v)*k);p.setZ(v,p.getZ(v)*k);p.setY(v,y+(R()-.5)*.12)}}
-    geo.computeVertexNormals();
-    const c=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:greens[i],roughness:.85,flatShading:true,side:THREE.DoubleSide}));
-    c.position.y=1.15+i*.72;c.castShadow=c.receiveShadow=true;tree.add(c);
-  }
-  const rAt=y=>Math.max(.12,2.45*(1-(y-1)/4.75));
-  // star
-  const sh=new THREE.Shape();for(let i=0;i<10;i++){const a=Math.PI/2+i*Math.PI/5,rr=i%2?.2:.48;i?sh.lineTo(Math.cos(a)*rr,Math.sin(a)*rr):sh.moveTo(Math.cos(a)*rr,Math.sin(a)*rr)}
-  const sg=new THREE.ExtrudeGeometry(sh,{depth:.12,bevelEnabled:true,bevelThickness:.05,bevelSize:.04,bevelSegments:2});sg.center();
-  const star=new THREE.Mesh(sg,new THREE.MeshStandardMaterial({color:0xf2b84b,emissive:0xffb627,emissiveIntensity:1.6,metalness:.6,roughness:.3}));
-  star.position.y=5.95;tree.add(star);
-  const sl=new THREE.PointLight(0xffd27a,8,9,1.6);sl.position.y=5.9;tree.add(sl);
-  // garland
-  const pts=[];for(let i=0;i<=240;i++){const t=i/240,y=1.25+t*4.2,a=t*Math.PI*2*4.2;pts.push(new THREE.Vector3(Math.cos(a)*(rAt(y)+.06),y,Math.sin(a)*(rAt(y)+.06)))}
-  tree.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),480,.028,6),new THREE.MeshStandardMaterial({color:0xe7c15a,metalness:1,roughness:.3})));
-  // ornaments
-  const oc=[0xc9302c,0xf2b84b,0xd6d9de,0xb3261e,0x2f6fb0];
-  for(let i=0;i<30;i++){
-    const y=1.3+R()*4,a=R()*Math.PI*2,r=rAt(y)*.97,s=.09+R()*.07;
-    const o=new THREE.Mesh(new THREE.SphereGeometry(s,20,14),new THREE.MeshStandardMaterial({color:oc[i%oc.length],metalness:.85,roughness:.18}));
-    o.position.set(Math.cos(a)*r,y-.05,Math.sin(a)*r);o.castShadow=true;tree.add(o);
-  }
-  // bulbs
-  const bulbMats=[0,1,2].map(()=>new THREE.MeshStandardMaterial({color:0xfff3c4,emissive:0xffd88a,emissiveIntensity:2}));
-  const bg=new THREE.SphereGeometry(.045,10,8);
-  for(let i=0;i<90;i++){const t=i/90,y=1.2+t*4.3,a=t*Math.PI*2*7+R()*.4,r=rAt(y)+.02;const b=new THREE.Mesh(bg,bulbMats[i%3]);b.position.set(Math.cos(a)*r,y,Math.sin(a)*r);tree.add(b)}
-  // snow
-  let snow=null;
-  if(!reduce){
-    const n=700,pos=new Float32Array(n*3);for(let i=0;i<n;i++){pos[i*3]=(Math.random()-.5)*18;pos[i*3+1]=Math.random()*12;pos[i*3+2]=(Math.random()-.5)*18}
-    const sgeo=new THREE.BufferGeometry();sgeo.setAttribute("position",new THREE.BufferAttribute(pos,3));
-    snow=new THREE.Points(sgeo,new THREE.PointsMaterial({color:0xffffff,size:.06,transparent:true,opacity:.85,depthWrite:false}));scene.add(snow);
-  }
-  // gifts
-  const giftsG=new THREE.Group();scene.add(giftsG);
-  const SLOT=[];[[2.05,8,.72],[3.05,11,.62],[4,15,.54],[4.9,18,.46]].forEach(([r,n,w],k)=>{for(let i=0;i<n;i++){const a=i/n*Math.PI*2+k*.5;SLOT.push([Math.cos(a)*r,Math.sin(a)*r,w])}});
-  function setGifts(list){
-    for(const c of[...giftsG.children]){giftsG.remove(c);c.traverse(o=>o.geometry?.dispose())}
-    list.slice(0,SLOT.length).forEach((g,i)=>{
-      const [x,z,w]=SLOT[i],r=rng(g.id),o=makeGift(g,w*(.9+r()*.25));
-      o.position.set(x+(r()-.5)*.25,0,z+(r()-.5)*.25);o.rotation.y=r()*Math.PI*2;giftsG.add(o);
-    });
-    return SLOT.length;
-  }
-  // picking
-  const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let down=null,hover=null;
-  const hit=e=>{const b=renderer.domElement.getBoundingClientRect();ptr.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(ptr,cam);
-    const h=ray.intersectObjects(giftsG.children,true)[0];let o=h?.object;while(o&&!o.userData.id)o=o.parent;return o||null};
-  const el=renderer.domElement;
-  el.addEventListener("pointerdown",e=>{down=[e.clientX,e.clientY];ctr.autoRotate=false});
-  el.addEventListener("pointerup",e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){const o=hit(e);if(o)onPick(o.userData.id)}down=null;if(!reduce)setTimeout(()=>ctr.autoRotate=true,4000)});
-  el.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const o=hit(e);if(o!==hover){if(hover)hover.position.y=0;hover=o;if(o)o.position.y=.12;el.style.cursor=o?"pointer":"grab"}});
-  // size + loop
-  const ro=new ResizeObserver(()=>{const w=container.clientWidth,h=container.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<500?44:36;cam.updateProjectionMatrix()});ro.observe(container);
-  const clock=new THREE.Clock();
-  renderer.setAnimationLoop(()=>{
-    const t=clock.getElapsedTime();
-    if(!reduce){bulbMats.forEach((m,i)=>m.emissiveIntensity=1.2+Math.sin(t*2.2+i*2.1)*.9);star.rotation.y=t*.6}
-    if(snow){const p=snow.geometry.attributes.position;for(let i=0;i<p.count;i++){let y=p.getY(i)-.012;if(y<0)y=12;p.setY(i,y);p.setX(i,p.getX(i)+Math.sin(t+i)*.0015)}p.needsUpdate=true}
-    ctr.update();renderer.render(scene,cam);
-  });
-  return{setGifts};
-}
-// small rotating preview, one renderer reused by every dialog
-let PV=null;
-function preview(container,g){
-  if(!use3D){container.innerHTML=`<svg viewBox="0 0 200 130" aria-hidden="true">${box(g,100,118,70)}</svg>`;return}
-  if(!PV){
-    const renderer=makeRenderer(),scene=new THREE.Scene();lightEnv(renderer,scene);
-    scene.add(new THREE.HemisphereLight(0xffffff,0x334433,.8));const d=new THREE.DirectionalLight(0xffffff,1.6);d.position.set(3,5,4);scene.add(d);
-    const cam=new THREE.PerspectiveCamera(32,2,.1,50);cam.position.set(0,1.6,4.2);cam.lookAt(0,.55,0);
-    PV={renderer,scene,cam,obj:null};
-    renderer.setAnimationLoop(()=>{const c=renderer.domElement;if(!c.isConnected||!c.closest("dialog[open]"))return;
-      const w=c.parentElement.clientWidth,h=c.parentElement.clientHeight;if(c.width!==Math.round(w*renderer.getPixelRatio())){renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
-      if(PV.obj&&!reduce)PV.obj.rotation.y+=.012;renderer.render(scene,cam)});
-  }
-  if(PV.obj){PV.scene.remove(PV.obj);PV.obj.traverse(o=>o.geometry?.dispose())}
-  PV.obj=makeGift(g,1);PV.obj.rotation.y=.6;
-  const b=new THREE.Box3().setFromObject(PV.obj),s=1.25/Math.max(...b.getSize(new THREE.Vector3()).toArray());PV.obj.scale.setScalar(s);
-  PV.scene.add(PV.obj);
-  PV.renderer.domElement.setAttribute("role","img");PV.renderer.domElement.setAttribute("aria-label",describe(g));
-  container.replaceChildren(PV.renderer.domElement);
-}
-
-// ---------- state ----------
-const tid=new URLSearchParams(location.search).get("a");
-let S3=null,lastKey=null,T=null,gifts=[],letters=null,skew=0,draft={shape:"cubo",mat:"ceramica",color:"lacre",ribbon:"laton"};
-const owners=()=>store.get("arbol-owner",{});
-const myCode=()=>tid&&owners()[tid];
-const mine=()=>store.get("arbol-mine",{});
-const now=()=>Date.now()+skew;
-const isOpen=()=>T&&now()>=new Date(T.open_at).getTime();
-const link=id=>location.origin+location.pathname+"?a="+id;
-
-document.addEventListener("click",e=>{const c=e.target.closest("[data-close]");if(c)c.closest("dialog").close()});
-$("#helpB").onclick=()=>$("#dHelp").showModal();
-function modal(html){$("#vBody").innerHTML=html;$("#dView").showModal();return $("#vBody")}
-async function copy(t,btn){try{await navigator.clipboard.writeText(t);btn.textContent="¡Copiado!"}catch{btn.textContent="Selecciona y copia a mano"}}
-
-// ---------- home ----------
-if(!tid){
-  $("#homeV").hidden=false;
-  const DEMO=[{id:"x",shape:"cubo",mat:"ceramica",color:"lacre",ribbon:"laton",name:""},{id:"y",shape:"alta",mat:"holografico",color:"cian",ribbon:"plata",name:""},{id:"z",shape:"sombrerera",mat:"estampado",color:"pino",ribbon:"marfil",name:""},{id:"w",shape:"plana",mat:"laton",color:"mostaza",ribbon:"lacre",name:""},{id:"v",shape:"cubo",mat:"vidrio",color:"lavanda",ribbon:"rosado",name:""}];
-  if(use3D)createScene($("#homeArt"),()=>{}).setGifts(DEMO);
-  else $("#homeArt").innerHTML=treeSVG([{id:"x",shape:"cubo",mat:"ceramica",color:"lacre",ribbon:"laton",name:""},{id:"y",shape:"alta",mat:"holografico",color:"cian",ribbon:"plata",name:""},{id:"z",shape:"sombrerera",mat:"estampado",color:"pino",ribbon:"marfil",name:""}],"Árbol de Navidad con regalos").replace(/class="gift"[^>]*>/g,">");
-  const mineTrees=Object.keys(owners());
-  if(mineTrees.length){const p=document.createElement("p");p.className="sub";p.innerHTML="Tus árboles: "+mineTrees.map(id=>`<a href="?a=${esc(id)}">${esc(id)}</a>`).join(", ");$("#home").append(p)}
-  $("#createB").onclick=async()=>{
-    const b=$("#createB"),name=$("#cName").value.trim();$("#cErr").hidden=true;
-    if(!name){$("#cErr").textContent="Escribe tu nombre.";$("#cErr").hidden=false;return}
-    b.disabled=true;b.textContent="Creando…";
-    try{
-      const r=await rpc("create_tree",{p_name:name,p_tz:Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC"});
-      const o=owners();o[r.id]=r.code;store.set("arbol-owner",o);
-      const v=modal(`<h2>Tu árbol está listo</h2><p>Este es tu <b>código de acceso</b>. Con él abres tus regalos el 25 desde cualquier teléfono. <b>Guárdalo bien:</b> si lo pierdes no hay forma de recuperarlo.</p><div class="code"></div><button class="btn sec" type="button" id="cc">Copiar código</button><p>Y este es el link para compartir:</p><div class="code" style="font-size:15px" id="lk"></div><div class="actions"><button class="btn" type="button" id="go">Ir a mi árbol</button></div>`);
-      v.querySelector(".code").textContent=r.code;$("#lk").textContent=link(r.id);
-      $("#cc").onclick=e=>copy(r.code,e.target);
-      $("#go").onclick=()=>location.href="?a="+encodeURIComponent(r.id);
-      $("#dView").addEventListener("close",()=>location.href="?a="+encodeURIComponent(r.id));
-    }catch(e){$("#cErr").textContent=e.message;$("#cErr").hidden=false}
-    b.disabled=false;b.textContent="Crear mi árbol";
-  };
-}
-
-// ---------- tree ----------
-function render(){
-  if(!T)return;
-  const n=gifts.length,code=myCode();
-  $("#title").textContent=`El árbol de ${T.name}`;
-  document.title=`El árbol de ${T.name}`;
-  $("#count").textContent=n?`${n} ${n===1?"regalo":"regalos"} bajo el árbol`:"Todavía no hay regalos";
-  const days=Math.ceil((new Date(T.open_at)-now())/864e5);
-  let note=isOpen()?(code?"¡Ya es 25! Toca cada regalo para abrirlo.":"Los regalos ya se pueden abrir."):`Se abren el 25 de diciembre · ${days<=1?"¡falta menos de un día!":`faltan ${days} días`}.`;
-  const cap=use3D?52:SLOTS.length;
-  if(n>cap)note+=` Debajo del árbol se dibujan ${cap} cajas, pero todos los regalos cuentan.`;
-  $("#note").textContent=note;
-  $("#names").innerHTML=gifts.map(g=>`<button type="button" data-id="${esc(g.id)}">${esc(g.name)}</button>`).join("");
-  const key=gifts.map(g=>g.id).join();
-  if(use3D){if(!S3){S3=createScene($("#stage"),view);$("#stage").insertAdjacentHTML("afterend",'<p class="drag">Arrastra para girar el árbol · toca un regalo para verlo</p>')}if(key!==lastKey)S3.setGifts(gifts)}
-  else $("#stage").innerHTML=treeSVG(gifts,`Árbol de Navidad con ${n} regalos debajo`);
-  lastKey=key;
-  $("#codeB").hidden=!!code;
-  ownerUI();
-}
-async function load(){
-  try{
-    const r=await rpc("get_tree",{p_id:tid});
-    if(!r){$("#title").textContent="Este árbol no existe";$("#sub").textContent="Revisa el link que te pasaron.";$("#acts").hidden=true;return}
-    T=r;gifts=r.gifts||[];skew=new Date(r.now)-Date.now();
-    if(isOpen()&&myCode()&&!letters){try{letters=await rpc("open_gifts",{p_tree:tid,p_code:myCode()})}catch{}}
-    render();
-  }catch(e){$("#count").textContent=e.message}
-}
-if(tid){$("#treeV").hidden=false;load();setInterval(()=>{if(!document.hidden&&!$("#dGift").open)load()},30000)}
-
-function ownerUI(){
-  if(!myCode()||$("#shareB"))return;
-  const a=$("#acts");
-  a.insertAdjacentHTML("beforeend",`<button class="btn sec" id="shareB" type="button">Compartir mi árbol</button><button class="btn sec" id="myB" type="button">Mi código</button>`);
-  $("#shareB").onclick=()=>{const v=modal(`<h2>Comparte tu árbol</h2><p>Quien entre con este link puede dejarte un regalo, sin cuenta. Solo tú los abres.</p><div class="code" style="font-size:15px" id="lk"></div><div class="actions"><button class="btn sec" type="button" data-close>Cerrar</button><button class="btn" type="button" id="cl">Copiar link</button></div>`);$("#lk").textContent=link(tid);$("#cl").onclick=e=>copy(link(tid)+"",e.target)};
-  $("#myB").onclick=()=>{const v=modal(`<h2>Tu código de acceso</h2><p>Con él abres tus regalos el 25 desde cualquier teléfono.</p><div class="code" id="cd"></div><label class="lab" for="rn">Nombre que sale en el árbol</label><input id="rn" maxlength="40"><p class="err" id="rnE" hidden></p><div class="actions"><button class="btn sec" type="button" id="cc">Copiar código</button><button class="btn" type="button" id="rs">Guardar nombre</button></div>`);
-    $("#cd").textContent=myCode();$("#rn").value=T.name;$("#cc").onclick=e=>copy(myCode(),e.target);
-    $("#rs").onclick=async()=>{try{await rpc("rename_tree",{p_tree:tid,p_code:myCode(),p_name:$("#rn").value});$("#dView").close();load()}catch(e){$("#rnE").textContent=e.message;$("#rnE").hidden=false}}};
-}
-$("#codeB").onclick=()=>{
-  modal(`<h2>Entra a tu árbol</h2><p>Escribe el código de acceso que te dio la página al crear el árbol.</p><input id="ec" placeholder="XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off"><p class="err" id="ecE" hidden></p><div class="actions"><button class="btn sec" type="button" data-close>Cancelar</button><button class="btn" type="button" id="eg">Entrar</button></div>`);
-  $("#eg").onclick=async()=>{const c=$("#ec").value.trim().toUpperCase();try{if(!await rpc("check_owner",{p_tree:tid,p_code:c}))throw new Error("Ese código no es correcto.");const o=owners();o[tid]=c;store.set("arbol-owner",o);$("#dView").close();load()}catch(e){$("#ecE").textContent=e.message;$("#ecE").hidden=false}};
-};
-
-// ---------- leave a gift ----------
-function opts(){
-  const mk=(el,obj,key,sw)=>$(el).innerHTML=Object.entries(obj).map(([k,v])=>sw?`<button type="button" class="opt sw" data-k="${key}" data-v="${k}" aria-pressed="${draft[key]===k}" aria-label="${v[0]}" title="${v[0]}" style="background:${v[1]}"></button>`:`<button type="button" class="opt" data-k="${key}" data-v="${k}" aria-pressed="${draft[key]===k}">${Array.isArray(v)?v[0]:v}</button>`).join("");
-  mk("#oShape",SHAPES,"shape");mk("#oMat",MATS,"mat");mk("#oColor",COLORS,"color",1);mk("#oRib",RIBS,"ribbon",1);
-  preview($("#prev"),draft);
-}
-$("#fGift").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;draft[b.dataset.k]=b.dataset.v;opts();$(`.opt[data-k="${b.dataset.k}"][data-v="${b.dataset.v}"]`)?.focus()});
-const words=t=>(t.trim().match(/\S+/g)||[]).length;
-$("#iMsg").addEventListener("input",()=>{const n=words($("#iMsg").value);$("#wc").textContent=`${n.toLocaleString("es")} ${n===1?"palabra":"palabras"} · sin límite`;store.set("arbol-draft-"+tid,$("#iMsg").value)});
-function step(n){$("#step1").style.display=n===1?"block":"none";$("#step2").style.display=n===2?"grid":"none"}
-$("#leaveB").onclick=()=>{
-  if(!T)return;const nm=T.name;
-  $("#gTitle").textContent=`Un regalo para ${nm}`;
-  $("#iMsg").placeholder=`Lo que quieras decirle a ${nm}. Sin límite: escribe todo lo que sientas.`;
-  $("#hint").textContent=`Solo ${nm} lo leerá, el 25 de diciembre.`;
-  if(!$("#iMsg").value)$("#iMsg").value=store.get("arbol-draft-"+tid,"");
-  if(!$("#iName").value)$("#iName").value=store.get("arbol-name","");
-  $("#iMsg").dispatchEvent(new Event("input"));
-  $("#gErr").hidden=true;opts();step(1);$("#dGift").showModal();
-};
-$("#nextB").onclick=()=>{step(2);$("#iName").focus()};
-$("#backB").onclick=()=>step(1);
-function err(t){$("#gErr").textContent=t;$("#gErr").hidden=false}
-$("#sendB").onclick=async()=>{
-  const name=$("#iName").value.trim(),msg=$("#iMsg").value;
-  if(!name)return err("Firma tu regalo con tu nombre.");
-  if(!msg.trim())return err(`Escribe un mensaje: es lo que ${T.name} abrirá el 25.`);
-  const b=$("#sendB");b.disabled=true;b.textContent="Dejando tu regalo…";$("#gErr").hidden=true;
-  try{
-    const r=await rpc("leave_gift",{p_tree:tid,p_shape:draft.shape,p_mat:draft.mat,p_color:draft.color,p_ribbon:draft.ribbon,p_name:name,p_message:msg});
-    const m=mine();m[r.id]=r.del;store.set("arbol-mine",m);store.set("arbol-name",name);
-    try{localStorage.removeItem("arbol-draft-"+tid)}catch{}
-    $("#iMsg").value="";$("#dGift").close();await load();
-    $("#note").textContent="¡Listo! Tu regalo está bajo el árbol.";
-  }catch(e){err(e.message+" Tu mensaje sigue aquí.")}
-  b.disabled=false;b.textContent="Dejar bajo el árbol";
-};
-
-// ---------- view a gift ----------
-const fmt=t=>new Date(t).toLocaleString("es",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});
-async function view(id){
-  const g=gifts.find(x=>x.id===id);if(!g)return;
-  const del=mine()[id],canDel=del&&!isOpen()&&now()-new Date(g.t)<864e5,code=myCode();
-  const v=modal(`<div class="prev" style="height:160px"></div><h2></h2><p class="mut"></p><div class="letter" hidden></div><div class="actions"></div>`);
-  v.querySelector("h2").textContent=`De ${g.name}`;
-  preview(v.querySelector(".prev"),g);
-  const p=v.querySelector(".mut"),L=v.querySelector(".letter"),A=v.querySelector(".actions");
-  p.textContent=`${describe(g)}. Dejado el ${fmt(g.t)}.`;
-  if(code&&isOpen()){
-    L.hidden=false;L.textContent="Abriendo…";
-    try{if(!letters||!(id in letters))letters=await rpc("open_gifts",{p_tree:tid,p_code:code});L.textContent=letters[id]??"Este mensaje ya no está."}catch(e){L.textContent=e.message}
-  }else if(code)p.textContent+=" Se abre el 25 de diciembre.";
-  else if(canDel)p.textContent+=" Es tuyo: puedes borrarlo durante 24 horas.";
-  A.innerHTML=(canDel?`<button class="btn danger" type="button" id="delB">Borrar mi regalo</button>`:"")+`<button class="btn" type="button" data-close>${code&&isOpen()?"Volver al árbol":"Cerrar"}</button>`;
-  const d=$("#delB");if(d)d.onclick=async()=>{
-    d.disabled=true;d.textContent="Borrando…";
-    try{const ok=await rpc("delete_gift",{p_id:id,p_del:del});if(!ok)throw 0;const m=mine();delete m[id];store.set("arbol-mine",m);$("#dView").close();await load();$("#note").textContent="Borraste tu regalo."}
-    catch{d.disabled=false;d.textContent="Ya no se puede borrar"}
-  };
-}
-$("#names").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(b)view(b.dataset.id)});
-$("#stage").addEventListener("click",e=>{const g=e.target.closest(".gift");if(g)view(g.dataset.id)});
-$("#stage").addEventListener("keydown",e=>{const g=e.target.closest(".gift");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();view(g.dataset.id)}});
-}
-</script>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script type="module" src="app.js"></script>
 </body>
 </html>
